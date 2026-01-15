@@ -1,0 +1,28 @@
+package test:wasmtest@1.0.0;
+
+interface infns {
+  run-query: func(q: string) -> string;
+}
+
+
+interface pluginset {
+  variant errno {
+    test-err
+  }
+
+  resource plugin {
+    invoke: func(incoming: string) -> result<string, errno>;
+  }
+
+  resource plugin-kind {
+    id: func() -> string;
+    create: func() -> plugin;
+  }
+
+  kinds: func() -> list<plugin-kind>;
+}
+
+world wasmtest {
+  import infns;
+  export pluginset;
+}
